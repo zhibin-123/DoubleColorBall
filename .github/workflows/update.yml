@@ -54,6 +54,11 @@ jobs:
           set -euo pipefail
           python scripts/validate_data.py
 
+      - name: 生成预测并核对历史
+        run: |
+          set -euo pipefail
+          python scripts/track_predictions.py
+
       - name: 写入运行摘要
         if: always()
         run: python scripts/summary.py >> "$GITHUB_STEP_SUMMARY" || true
@@ -86,7 +91,7 @@ jobs:
     name: 部署网页
     needs: update
     runs-on: ubuntu-latest
-    if: always() && github.ref == 'refs/heads/main'
+    if: needs.update.result == 'success' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
       pages: write
@@ -107,9 +112,10 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -r site/. _site/
-          mkdir -p _site/data
+          mkdir -p _site/data/predictions
           cp data/*.json _site/data/
-          ls -la _site _site/data | head -40
+          cp -r data/predictions/. _site/data/predictions/
+          ls -la _site _site/data _site/data/predictions | head -80
 
       - name: 配置 Pages
         uses: actions/configure-pages@v5
