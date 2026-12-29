@@ -633,8 +633,8 @@
     {
       "basedOnIssue": "2026148",
       "basedOnDate": "2026-12-24",
-      "targetIssue": null,
-      "status": "pending",
+      "targetIssue": "2026149",
+      "status": "completed",
       "predictions": [
         {
           "strategy": "近期热号型",
@@ -700,6 +700,136 @@
           ],
           "blue": 6,
           "sum": 65
+        }
+      ],
+      "actual": {
+        "date": "2026-12-27",
+        "red": [
+          2,
+          6,
+          17,
+          19,
+          24,
+          27
+        ],
+        "blue": 12
+      },
+      "results": [
+        {
+          "strategy": "近期热号型",
+          "redHits": 0,
+          "matchedRed": [],
+          "blueHit": false
+        },
+        {
+          "strategy": "冷热均衡型",
+          "redHits": 2,
+          "matchedRed": [
+            2,
+            6
+          ],
+          "blueHit": false
+        },
+        {
+          "strategy": "长期统计型",
+          "redHits": 3,
+          "matchedRed": [
+            2,
+            6,
+            24
+          ],
+          "blueHit": false
+        },
+        {
+          "strategy": "遗漏观察型",
+          "redHits": 1,
+          "matchedRed": [
+            17
+          ],
+          "blueHit": false
+        },
+        {
+          "strategy": "分散组合型",
+          "redHits": 3,
+          "matchedRed": [
+            6,
+            17,
+            19
+          ],
+          "blueHit": false
+        }
+      ]
+    },
+    {
+      "basedOnIssue": "2026149",
+      "basedOnDate": "2026-12-27",
+      "targetIssue": null,
+      "status": "pending",
+      "predictions": [
+        {
+          "strategy": "近期热号型",
+          "red": [
+            2,
+            4,
+            6,
+            7,
+            27,
+            28
+          ],
+          "blue": 12,
+          "sum": 74
+        },
+        {
+          "strategy": "冷热均衡型",
+          "red": [
+            8,
+            10,
+            17,
+            18,
+            26,
+            32
+          ],
+          "blue": 1,
+          "sum": 111
+        },
+        {
+          "strategy": "长期统计型",
+          "red": [
+            1,
+            11,
+            13,
+            18,
+            27,
+            29
+          ],
+          "blue": 4,
+          "sum": 99
+        },
+        {
+          "strategy": "遗漏观察型",
+          "red": [
+            5,
+            14,
+            18,
+            21,
+            26,
+            27
+          ],
+          "blue": 7,
+          "sum": 111
+        },
+        {
+          "strategy": "分散组合型",
+          "red": [
+            1,
+            13,
+            14,
+            21,
+            30,
+            32
+          ],
+          "blue": 10,
+          "sum": 111
         }
       ]
     }
